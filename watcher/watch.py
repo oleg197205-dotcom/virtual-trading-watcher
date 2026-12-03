@@ -73,6 +73,32 @@ class Data:
         rows = j["result"][self.KRAKEN[sym]]
         return [{"d": dt.datetime.fromtimestamp(int(r[0]), dt.timezone.utc).strftime("%Y-%m-%d"), "c": float(r[4])} for r in rows]
 
+    # Kraken: rotation book coins
+    ROT_REQ = {"BTC": "XBTUSD", "ETH": "ETHUSD", "SOL": "SOLUSD", "XRP": "XRPUSD", "DOGE": "XDGUSD",
+               "LINK": "LINKUSD", "AVAX": "AVAXUSD"}
+    ROT_KEYS = {"BTC": ("XXBTZUSD", "XBTUSD"), "ETH": ("XETHZUSD", "ETHUSD"), "SOL": ("SOLUSD",),
+                "XRP": ("XXRPZUSD", "XRPUSD"), "DOGE": ("XDGUSD", "XXDGZUSD"), "LINK": ("LINKUSD",), "AVAX": ("AVAXUSD",)}
+
+    def rot_prices(self, syms: list) -> dict:
+        j = self.get_json("https://api.kraken.com/0/public/Ticker?pair=" + ",".join(self.ROT_REQ[x] for x in syms))
+        if j.get("error"):
+            raise RuntimeError(f"kraken: {j['error']}")
+        out = {}
+        for x in syms:
+            for k in self.ROT_KEYS[x]:
+                if k in j["result"]:
+                    out[x] = float(j["result"][k]["c"][0])
+                    break
+        return out
+
+    def rot_daily(self, sym: str) -> list:
+        j = self.get_json(f"https://api.kraken.com/0/public/OHLC?pair={self.ROT_REQ[sym]}&interval=1440")
+        if j.get("error"):
+            raise RuntimeError(f"kraken ohlc: {j['error']}")
+        res = j["result"]
+        key = next(k for k in self.ROT_KEYS[sym] if k in res)
+        return [{"d": dt.datetime.fromtimestamp(int(r[0]), dt.timezone.utc).strftime("%Y-%m-%d"), "c": float(r[4])} for r in res[key]]
+
     # CoinLore: everything else
     def coins(self) -> list:
         out = []
@@ -484,6 +510,57 @@ class Run:
             prices = {k: v for k, v in sm["prices"].items() if k in P["universe"]}
             self.trend_book("stocks", prices, sm["closes"], P)
 
+    # --------------------------------------------------- rotation book
+    def rotation(self):
+        P = self.p.get("rotation")
+        if not P:
+            return
+        books = self.s["books"]
+        if "rotation" not in books:
+            books["rotation"] = {"startEquity": 10000, "startDate": self.today, "cash": 10000.0, "positions": {}, "tradeCount": 0}
+            self.event("Счёт «Ротация по силе» запущен: $10 000. Раз в неделю держим 2 самые сильные монеты за 28 дней, если они растут; иначе наличные.", "rotation")
+        b = books["rotation"]
+        prices = self.data.rot_prices(P["universe"])
+        for k, pos in b["positions"].items():
+            if k in prices:
+                pos["last"] = prices[k]
+        rm = self.s.setdefault("rotationMarket", {})
+        rm["prices"] = prices
+        rm["updatedAt"] = self.now.isoformat(timespec="seconds")
+        due = b.get("lastRebalance") is None or (self.local.weekday() == P["rebalanceWeekday"] and b.get("lastRebalance") != self.today)
+        if not due:
+            return
+        mom = {}
+        for x in P["universe"]:
+            cs = [c["c"] for c in self.data.rot_daily(x)][:-1]  # last full daily closes
+            if len(cs) > P["lookbackDays"] and x in prices:
+                mom[x] = prices[x] / cs[-1 - P["lookbackDays"]] - 1
+        if len(mom) < len(P["universe"]) - 2:
+            raise RuntimeError("rotation: not enough daily data")
+        rank = sorted(mom, key=mom.get, reverse=True)
+        picks = [x for x in rank[:P["topN"]] if mom[x] > 0]
+        rm["momentum"] = {x: round(mom[x] * 100, 1) for x in rank}
+        rm["picks"] = picks
+        rm["rebalancedAt"] = self.today
+        for x in list(b["positions"]):
+            if x not in picks:
+                self.sell("rotation", x, prices[x], "rotation",
+                          f"раз в неделю пересобираем: {x} больше не среди {P['topN']} самых сильных (за {P['lookbackDays']} дней {mom.get(x, 0) * 100:+.1f}%).")
+        equity = b["cash"] + sum(pos["qty"] * prices[k] for k, pos in b["positions"].items())
+        for x in picks:
+            if x in b["positions"]:
+                continue
+            spend = min(equity / P["topN"], b["cash"])
+            if spend < P["minOrderUsd"]:
+                continue
+            fee = P["feePct"] / 100
+            qty = floor_sig(spend / (prices[x] * (1 + fee)), 6)
+            self.buy("rotation", x, prices[x], qty, {"last": prices[x]},
+                     f"Одна из {P['topN']} самых сильных монет: за {P['lookbackDays']} дней {mom[x] * 100:+.1f}% (место {rank.index(x) + 1} из {len(rank)}).")
+        if not picks:
+            self.event("Ротация: ни одна монета не выросла за 28 дней, держим наличные до следующего понедельника.", "rotation")
+        b["lastRebalance"] = self.today
+
     # --------------------------------------------------- totals
     def totals(self):
         s = self.s
@@ -505,6 +582,8 @@ class Run:
             sb = s.get("stocksBenchmark", {})
             if sb.get("units") and sb.get("symbol") in sm:
                 snap["spy"] = r2(sb["units"] * sm[sb["symbol"]])
+        if "rotation" in s["books"]:
+            snap["rotation"] = r2(book_val("rotation", s.get("rotationMarket", {}).get("prices", {})))
         prev = s.setdefault("equityDaily", {}).get(self.today, {})
         for k in ("benchmark", "spy"):
             if k not in snap and k in prev:
@@ -536,7 +615,7 @@ class Run:
         self.s["commandsDone"] = sorted(done)[-500:]
 
     def go(self):
-        for step in (self.crypto, self.hype, self.apply_commands, self.stocks):
+        for step in (self.crypto, self.hype, self.apply_commands, self.stocks, self.rotation):
             try:
                 step()
             except Exception as e:  # noqa: BLE001

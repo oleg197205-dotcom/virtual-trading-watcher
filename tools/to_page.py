@@ -37,6 +37,11 @@ def main():
         "lastRun": (st.get("lastRun") or "")[:10], "lastRunText": st.get("lastRunText", ""), "feeRate": 0.004}
     docs["state/hype"] = {k: b["hype"].get(k) for k in ("startDate", "startEquity", "cash", "positions", "cooldown", "tradeCount")}
     docs["state/stocks"] = {k: b["stocks"].get(k) for k in ("startDate", "startEquity", "cash", "positions", "tradeCount")}
+    if "rotation" in b:
+        rm = st.get("rotationMarket", {})
+        docs["state/rotation"] = {**{k: b["rotation"].get(k) for k in ("startDate", "startEquity", "cash", "positions", "tradeCount", "lastRebalance")},
+                                  "prices": rm.get("prices", {}), "momentum": rm.get("momentum", {}), "picks": rm.get("picks", []),
+                                  "updatedAt": rm.get("updatedAt")}
     docs["state/market"] = {"source": "Kraken (через сторожа)", "updatedAt": m.get("updatedAt"), "prices": m.get("prices", {}),
                             "closes": {k: v[-60:] for k, v in m.get("closes", {}).items()}}
     docs["state/stockmarket"] = {"updatedAt": sm.get("updatedAt"), "marketOpen": sm.get("marketOpen", False),

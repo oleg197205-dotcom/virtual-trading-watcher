@@ -42,6 +42,15 @@ class Fake(watch.Data):
     def coin(self, cid):
         return copy.deepcopy(self.single.get(cid))
 
+    ROT_TREND = {"BTC": -100, "ETH": -5, "SOL": 0.5, "XRP": 0.01, "DOGE": -0.001, "LINK": -0.05, "AVAX": 0.02}
+    ROT_START = {"BTC": 60000, "ETH": 2000, "SOL": 60, "XRP": 0.8, "DOGE": 0.1, "LINK": 9, "AVAX": 6}
+
+    def rot_daily(self, sym):
+        return closes(self.ROT_START[sym], self.ROT_TREND[sym], n=40)
+
+    def rot_prices(self, syms):
+        return {x: self.ROT_START[x] + self.ROT_TREND[x] * 40 for x in syms}
+
     def stock(self, sym):
         now = dt.datetime(2026, 11, 23, 16, 0, tzinfo=dt.timezone.utc).timestamp()
         o, c = (now - 3600, now + 3600) if self.stock_open else (now + 3600, now + 7200)
@@ -61,9 +70,11 @@ class WatchTests(unittest.TestCase):
     def setUp(self):
         self.s = copy.deepcopy(STATE)
         self.d = Fake()
+        self.rules = copy.deepcopy(RULES)
+        self.rules["params"].pop("rotation", None)  # older tests check the other books only
 
     def run_at(self, t=T, cmds=None):
-        watch.Run(self.s, RULES, self.d, t, cmds).go()
+        watch.Run(self.s, self.rules, self.d, t, cmds).go()
 
     def test_icnt_below_stop_is_sold(self):
         self.d.coin_list = [coin("ICNT", 0.351697, -12.2, cid="161661", rank=180)]
@@ -176,6 +187,21 @@ class WatchTests(unittest.TestCase):
         self.assertIn("spy", snap)
         self.assertIn("stocks", snap)
         self.assertEqual(self.s["health"]["errors"], [])
+
+    def test_rotation_start_and_weekly(self):
+        self.rules = copy.deepcopy(RULES)
+        self.run_at()  # Saturday 21.11: book starts and rebalances once
+        b = self.s["books"]["rotation"]
+        self.assertEqual(sorted(b["positions"]), ["SOL", "XRP"])  # the two strongest risers
+        self.assertEqual(b["lastRebalance"], "2026-11-21")
+        n = b["tradeCount"]
+        self.run_at(T + dt.timedelta(hours=1))  # same day: nothing new
+        self.assertEqual(self.s["books"]["rotation"]["tradeCount"], n)
+        self.d.ROT_TREND = dict(self.d.ROT_TREND, SOL=-0.5, XRP=0.02)
+        self.run_at(dt.datetime(2026, 11, 23, 9, 0, tzinfo=dt.timezone.utc))  # Monday: rebuild
+        b = self.s["books"]["rotation"]
+        self.assertEqual(sorted(b["positions"]), ["AVAX", "XRP"])
+        self.assertIn("rotation", self.s["equityDaily"]["2026-11-23"])
 
     def test_kraken_down_keeps_going(self):
         self.d.fail.add("kraken")

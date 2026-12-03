@@ -22,10 +22,47 @@ THRESHOLDS = [0.2, 0.4, 0.8]  # % round-trip fee levels
 
 def load(folder):
     rows = []
-    for p in sorted(glob.glob(os.path.join(folder, "*.csv"))):
+    for p in sorted(glob.glob(os.path.join(folder, "20*.csv"))):
         with open(p) as f:
             rows += list(csv.DictReader(f))
     return rows
+
+
+def load_long(folder):
+    """All quotes as (ts, exchange, sym, quote, bid, ask), Kraken/Coinbase USD included."""
+    out = []
+    for r in load(folder):
+        out.append((r["ts"], "kraken", r["sym"], "USD", float(r["kraken_bid"]), float(r["kraken_ask"])))
+        out.append((r["ts"], "coinbase", r["sym"], "USD", float(r["coinbase_bid"]), float(r["coinbase_ask"])))
+    for p in sorted(glob.glob(os.path.join(folder, "extra-*.csv"))):
+        with open(p) as f:
+            for r in csv.DictReader(f):
+                out.append((r["ts"], r["exchange"], r["sym"], r["quote"], float(r["bid"]), float(r["ask"])))
+    return out
+
+
+def report_pairs(quotes):
+    """Every pair of exchanges that trade the coin in the same currency, at the same moment."""
+    snap = {}
+    for ts, ex, sym, q, b, a in quotes:
+        snap.setdefault((ts, sym, q), {})[ex] = (b, a)
+    pairs = {}
+    for (ts, sym, q), exs in snap.items():
+        names = sorted(exs)
+        for i in range(len(names)):
+            for j in range(i + 1, len(names)):
+                x, y = names[i], names[j]
+                g1 = exs[y][0] / exs[x][1] - 1  # buy x, sell y
+                g2 = exs[x][0] / exs[y][1] - 1  # buy y, sell x
+                g = max(g1, g2) * 100
+                pairs.setdefault(f"{x}/{y} {q}", {}).setdefault(sym, []).append(g)
+    out = {}
+    for pair, coins in sorted(pairs.items()):
+        allg = [g for gs in coins.values() for g in gs]
+        out[pair] = {"n": len(allg), "medianGapPct": round(statistics.median(allg), 3), "maxGapPct": round(max(allg), 3),
+                     **{f"over{t}%": sum(1 for g in allg if g > t) for t in THRESHOLDS},
+                     "byCoinOver0.8%": {s: sum(1 for g in gs if g > 0.8) for s, gs in coins.items()}}
+    return out
 
 
 def gap(r):
@@ -62,6 +99,7 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     folder = args[0] if args else "state/arb"
     res = report(load(folder))
+    res["allPairs"] = report_pairs(load_long(folder))
     print(json.dumps(res, indent=1, ensure_ascii=False))
     if "--json" in sys.argv:
         with open(sys.argv[sys.argv.index("--json") + 1], "w") as f:
