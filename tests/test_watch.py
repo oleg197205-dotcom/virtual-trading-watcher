@@ -72,6 +72,8 @@ class WatchTests(unittest.TestCase):
         self.d = Fake()
         self.rules = copy.deepcopy(RULES)
         self.rules["params"].pop("rotation", None)  # older tests check the other books only
+        for k in ("trend", "stocks"):
+            self.rules["params"][k].pop("stopped", None)
 
     def run_at(self, t=T, cmds=None):
         watch.Run(self.s, self.rules, self.d, t, cmds).go()
@@ -202,6 +204,15 @@ class WatchTests(unittest.TestCase):
         b = self.s["books"]["rotation"]
         self.assertEqual(sorted(b["positions"]), ["AVAX", "XRP"])
         self.assertIn("rotation", self.s["equityDaily"]["2026-11-23"])
+
+    def test_stopped_book_sells_and_buys_nothing(self):
+        self.rules["params"]["stocks"]["stopped"] = True
+        self.s["books"]["stocks"]["positions"]["AAPL"] = {"qty": 2.0, "entry": 100.0, "cost": 200.2, "openedAt": "2026-11-20", "stop": 90, "target": 120}
+        self.d.stock_open = True
+        self.run_at(dt.datetime(2026, 11, 23, 16, 0, tzinfo=dt.timezone.utc))
+        b = self.s["books"]["stocks"]
+        self.assertEqual(b["positions"], {})
+        self.assertEqual(self.s["trades"][-1]["exit"], "closed")
 
     def test_kraken_down_keeps_going(self):
         self.d.fail.add("kraken")

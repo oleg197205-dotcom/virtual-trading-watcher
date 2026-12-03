@@ -305,6 +305,11 @@ class Run:
     def trend_book(self, book: str, prices: dict, closes: dict, P: dict):
         b = self.s["books"][book]
         fee = P["feePct"] / 100
+        if P.get("stopped"):  # book closed by Oleg's decision: sell what is left, buy nothing
+            for sym in list(b["positions"].keys()):
+                if prices.get(sym):
+                    self.sell(book, sym, prices[sym], "closed", "счёт остановлен по решению Олега, закрываем позицию.")
+            return
         # exits
         for sym in list(b["positions"].keys()):
             pos = b["positions"][sym]
