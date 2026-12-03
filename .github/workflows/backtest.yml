@@ -6,6 +6,9 @@ on:
       days:
         description: "How many days of history"
         default: "365"
+      script:
+        description: "Which backtest script"
+        default: "run_backtests.py"
 
 permissions:
   contents: write
@@ -17,7 +20,7 @@ concurrency:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -29,8 +32,8 @@ jobs:
         env:
           BT_DAYS: ${{ inputs.days }}
         run: |
-          python backtest/run_backtests.py
-          cp backtest/results.json "backtest/results-${BT_DAYS}d.json"
+          python "backtest/${{ inputs.script }}"
+          if [ "${{ inputs.script }}" = "run_backtests.py" ]; then cp backtest/results.json "backtest/results-${BT_DAYS}d.json"; fi
 
       - name: Save results
         run: |
