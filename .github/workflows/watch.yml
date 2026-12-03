@@ -38,7 +38,8 @@ jobs:
           while :; do
             git pull -q --rebase origin "${GITHUB_REF_NAME}" || git rebase --abort || true
             python watcher/watch.py || echo "watch.py failed"
-            git add state/state.json
+            timeout 60 python watcher/arb_log.py || echo "arb_log.py failed"
+            git add state/state.json state/arb
             if ! git diff --cached --quiet; then
               git commit -q -m "watcher: $(date -u +%Y-%m-%dT%H:%MZ)"
               for i in 1 2 3; do
