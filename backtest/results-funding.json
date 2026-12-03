@@ -1,0 +1,205 @@
+{
+ "BTC": {
+  "from": "2025-12-03",
+  "to": "2026-12-03",
+  "points": 8758,
+  "paymentsPerDay": 24.0,
+  "fundingPerYearPctOfPosition": {
+   "2025": 5.49,
+   "2026": 3.54
+  },
+  "negativeSharePct": 31.8,
+  "alwaysOn": {
+   "onCapitalPct": 1.4,
+   "perYearOnCapitalPct": 1.4,
+   "trips": 1,
+   "timeInPct": 100.0
+  },
+  "onlyWhenAbove10pctYear": {
+   "onCapitalPct": 0.51,
+   "perYearOnCapitalPct": 0.51,
+   "trips": 2,
+   "timeInPct": 37.6
+  },
+  "onlyWhenAbove20pctYear": {
+   "onCapitalPct": 0.0,
+   "perYearOnCapitalPct": 0.0,
+   "trips": 0,
+   "timeInPct": 0.0
+  }
+ },
+ "ETH": {
+  "from": "2025-12-03",
+  "to": "2026-12-03",
+  "points": 8758,
+  "paymentsPerDay": 24.0,
+  "fundingPerYearPctOfPosition": {
+   "2025": 3.73,
+   "2026": 3.58
+  },
+  "negativeSharePct": 32.4,
+  "alwaysOn": {
+   "onCapitalPct": 1.34,
+   "perYearOnCapitalPct": 1.34,
+   "trips": 1,
+   "timeInPct": 100.0
+  },
+  "onlyWhenAbove10pctYear": {
+   "onCapitalPct": 0.36,
+   "perYearOnCapitalPct": 0.36,
+   "trips": 1,
+   "timeInPct": 22.7
+  },
+  "onlyWhenAbove20pctYear": {
+   "onCapitalPct": 0.0,
+   "perYearOnCapitalPct": 0.0,
+   "trips": 0,
+   "timeInPct": 0.0
+  }
+ },
+ "SOL": {
+  "from": "2025-12-03",
+  "to": "2026-12-03",
+  "points": 8759,
+  "paymentsPerDay": 24.0,
+  "fundingPerYearPctOfPosition": {
+   "2025": 3.65,
+   "2026": 0.04
+  },
+  "negativeSharePct": 48.8,
+  "alwaysOn": {
+   "onCapitalPct": -0.29,
+   "perYearOnCapitalPct": -0.29,
+   "trips": 1,
+   "timeInPct": 100.0
+  },
+  "onlyWhenAbove10pctYear": {
+   "onCapitalPct": -1.28,
+   "perYearOnCapitalPct": -1.28,
+   "trips": 4,
+   "timeInPct": 21.7
+  },
+  "onlyWhenAbove20pctYear": {
+   "onCapitalPct": -0.46,
+   "perYearOnCapitalPct": -0.46,
+   "trips": 1,
+   "timeInPct": 1.9
+  }
+ },
+ "XRP": {
+  "from": "2025-12-03",
+  "to": "2026-12-03",
+  "points": 8759,
+  "paymentsPerDay": 24.0,
+  "fundingPerYearPctOfPosition": {
+   "2025": -0.6,
+   "2026": 0.9
+  },
+  "negativeSharePct": 50.0,
+  "alwaysOn": {
+   "onCapitalPct": -0.06,
+   "perYearOnCapitalPct": -0.06,
+   "trips": 1,
+   "timeInPct": 100.0
+  },
+  "onlyWhenAbove10pctYear": {
+   "onCapitalPct": -0.21,
+   "perYearOnCapitalPct": -0.21,
+   "trips": 2,
+   "timeInPct": 20.3
+  },
+  "onlyWhenAbove20pctYear": {
+   "onCapitalPct": 0.0,
+   "perYearOnCapitalPct": 0.0,
+   "trips": 0,
+   "timeInPct": 0.0
+  }
+ },
+ "DOGE": {
+  "from": "2025-12-03",
+  "to": "2026-12-03",
+  "points": 8759,
+  "paymentsPerDay": 24.0,
+  "fundingPerYearPctOfPosition": {
+   "2025": 4.14,
+   "2026": 1.68
+  },
+  "negativeSharePct": 43.2,
+  "alwaysOn": {
+   "onCapitalPct": 0.48,
+   "perYearOnCapitalPct": 0.48,
+   "trips": 1,
+   "timeInPct": 100.0
+  },
+  "onlyWhenAbove10pctYear": {
+   "onCapitalPct": -0.3,
+   "perYearOnCapitalPct": -0.3,
+   "trips": 2,
+   "timeInPct": 25.4
+  },
+  "onlyWhenAbove20pctYear": {
+   "onCapitalPct": 0.0,
+   "perYearOnCapitalPct": 0.0,
+   "trips": 0,
+   "timeInPct": 0.0
+  }
+ },
+ "LINK": {
+  "from": "2025-12-03",
+  "to": "2026-12-03",
+  "points": 8759,
+  "paymentsPerDay": 24.0,
+  "fundingPerYearPctOfPosition": {
+   "2025": 2.53,
+   "2026": 0.91
+  },
+  "negativeSharePct": 48.3,
+  "alwaysOn": {
+   "onCapitalPct": 0.07,
+   "perYearOnCapitalPct": 0.07,
+   "trips": 1,
+   "timeInPct": 100.0
+  },
+  "onlyWhenAbove10pctYear": {
+   "onCapitalPct": -1.55,
+   "perYearOnCapitalPct": -1.54,
+   "trips": 4,
+   "timeInPct": 19.1
+  },
+  "onlyWhenAbove20pctYear": {
+   "onCapitalPct": 0.0,
+   "perYearOnCapitalPct": 0.0,
+   "trips": 0,
+   "timeInPct": 0.0
+  }
+ },
+ "AVAX": {
+  "from": "2025-12-03",
+  "to": "2026-12-03",
+  "points": 8759,
+  "paymentsPerDay": 24.0,
+  "fundingPerYearPctOfPosition": {
+   "2025": -5.71,
+   "2026": -2.78
+  },
+  "negativeSharePct": 57.3,
+  "alwaysOn": {
+   "onCapitalPct": -1.96,
+   "perYearOnCapitalPct": -1.96,
+   "trips": 1,
+   "timeInPct": 100.0
+  },
+  "onlyWhenAbove10pctYear": {
+   "onCapitalPct": -0.5,
+   "perYearOnCapitalPct": -0.5,
+   "trips": 1,
+   "timeInPct": 1.0
+  },
+  "onlyWhenAbove20pctYear": {
+   "onCapitalPct": 0.0,
+   "perYearOnCapitalPct": 0.0,
+   "trips": 0,
+   "timeInPct": 0.0
+  }
+ }
+}
