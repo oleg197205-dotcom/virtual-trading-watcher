@@ -25,9 +25,9 @@
      "name": "Venice Token",
      "stop": 24.6925,
      "high": 29.05,
-     "last": 28.32,
+     "last": 28.16,
      "newsChecked": false,
-     "lastTs": "2026-12-18T23:20:00+00:00",
+     "lastTs": "2026-12-18T23:30:00+00:00",
      "trailing": true
     },
     "TRUMP": {
@@ -41,9 +41,9 @@
      "name": "OFFICIAL TRUMP",
      "stop": 0.728176,
      "high": 0.841469,
-     "last": 0.773782,
+     "last": 0.773687,
      "newsChecked": false,
-     "lastTs": "2026-12-18T23:20:00+00:00"
+     "lastTs": "2026-12-18T23:30:00+00:00"
     },
     "CFX": {
      "qty": 41572.46,
@@ -56,9 +56,9 @@
      "name": "Conflux",
      "stop": 0.0291975,
      "high": 0.033623,
-     "last": 0.031001,
+     "last": 0.030981,
      "newsChecked": false,
-     "lastTs": "2026-12-18T23:20:00+00:00"
+     "lastTs": "2026-12-18T23:30:00+00:00"
     }
    },
    "cooldown": {},
@@ -100,9 +100,9 @@
  },
  "market": {
   "prices": {
-   "BTC": 45653.2,
-   "ETH": 1516.76,
-   "SOL": 57.65
+   "BTC": 45697.2,
+   "ETH": 1517.7,
+   "SOL": 57.77
   },
   "closes": {
    "BTC": [
@@ -464,7 +464,7 @@
     },
     {
      "d": "2026-12-18",
-     "c": 45653.2
+     "c": 45697.2
     }
    ],
    "ETH": [
@@ -826,7 +826,7 @@
     },
     {
      "d": "2026-12-18",
-     "c": 1516.76
+     "c": 1517.7
     }
    ],
    "SOL": [
@@ -1188,7 +1188,7 @@
     },
     {
      "d": "2026-12-18",
-     "c": 57.65
+     "c": 57.77
     }
    ]
   },
@@ -1202,7 +1202,7 @@
    "ETH": 1537.63,
    "SOL": 58.47
   },
-  "updatedAt": "2026-12-18T23:20:00+00:00",
+  "updatedAt": "2026-12-18T23:30:00+00:00",
   "source": "Kraken",
   "historyDay": "2026-12-18"
  },
@@ -9392,27 +9392,27 @@
   "historyDay": "2026-12-19"
  },
  "scan": {
-  "updatedAt": "2026-12-18T23:20:00+00:00",
-  "updatedText": "19.12.2026, 00:20 (Берлин)",
+  "updatedAt": "2026-12-18T23:30:00+00:00",
+  "updatedText": "19.12.2026, 00:30 (Берлин)",
   "source": "CoinLore top 200",
   "candidates": [
    {
     "sym": "STG",
     "name": "Stargate Finance",
     "price": 0.077885,
-    "ch24": 364.4,
+    "ch24": 374.84,
     "ch1h": -36.83,
-    "vol": 296697,
+    "vol": 297122,
     "ok": false,
     "verdict": "мал объём"
    },
    {
-    "sym": "KNTQ",
-    "name": "Kinetiq",
-    "price": 0.209655,
-    "ch24": 15.47,
-    "ch1h": -0.11,
-    "vol": 171796,
+    "sym": "VIRTUAL",
+    "name": "Virtual Protocol",
+    "price": 0.315645,
+    "ch24": 16.08,
+    "ch1h": 2.96,
+    "vol": 17322461,
     "ok": false,
     "verdict": "мал объём"
    },
@@ -9420,41 +9420,41 @@
     "sym": "INST",
     "name": "Instadapp",
     "price": 1.23,
-    "ch24": 15.37,
-    "ch1h": -0.12,
-    "vol": 189622,
+    "ch24": 15.93,
+    "ch1h": 0.26,
+    "vol": 218168,
     "ok": false,
     "verdict": "мал объём"
    },
    {
-    "sym": "ICNT",
-    "name": "Impossible Cloud Network",
-    "price": 0.526392,
-    "ch24": 15.35,
-    "ch1h": 1.31,
-    "vol": 14620366,
+    "sym": "KNTQ",
+    "name": "Kinetiq",
+    "price": 0.209532,
+    "ch24": 15.6,
+    "ch1h": -0.14,
+    "vol": 171688,
     "ok": false,
     "verdict": "мал объём"
    },
    {
     "sym": "WEMIX",
     "name": "Wemix Token",
-    "price": 0.142864,
-    "ch24": 15.27,
-    "ch1h": -0.38,
-    "vol": 1258562,
+    "price": 0.142853,
+    "ch24": 15.32,
+    "ch1h": 0.01,
+    "vol": 1259737,
     "ok": false,
     "verdict": "мал объём"
    },
    {
-    "sym": "VIRTUAL",
-    "name": "Virtual Protocol",
-    "price": 0.31214,
-    "ch24": 14.24,
-    "ch1h": 0.88,
-    "vol": 16726184,
+    "sym": "ICNT",
+    "name": "Impossible Cloud Network",
+    "price": 0.525619,
+    "ch24": 15.21,
+    "ch1h": 1.04,
+    "vol": 14597791,
     "ok": false,
-    "verdict": "мало роста"
+    "verdict": "мал объём"
    }
   ]
  },
@@ -10588,10 +10588,10 @@
   },
   "2026-12-19": {
    "date": "2026-12-19",
-   "t": "2026-12-18T23:20:00+00:00",
+   "t": "2026-12-18T23:30:00+00:00",
    "equity": 10000.0,
-   "hype": 9320.68,
-   "benchmark": 6787.73,
+   "hype": 9310.51,
+   "benchmark": 6795.99,
    "stocks": 9861.64,
    "spy": 10111.78,
    "rotation": 10000.0
@@ -11049,30 +11049,30 @@
  ],
  "health": {
   "errors": [],
-  "kraken": "2026-12-18T23:20:00+00:00",
-  "coinlore": "2026-12-18T23:20:00+00:00",
+  "kraken": "2026-12-18T23:30:00+00:00",
+  "coinlore": "2026-12-18T23:30:00+00:00",
   "yahoo": "2026-12-18T23:00:01+00:00",
-  "lastRun": "2026-12-18T23:20:00+00:00",
-  "runs": 7487
+  "lastRun": "2026-12-18T23:30:00+00:00",
+  "runs": 7488
  },
  "rulesVersion": 6,
  "commandsDone": [
   "2026-11-24-ALGO-news",
   "2026-11-24-QNT-news"
  ],
- "lastRun": "2026-12-18T23:20:00+00:00",
- "lastRunText": "19.12.2026, 00:20 (Берлин)",
+ "lastRun": "2026-12-18T23:30:00+00:00",
+ "lastRunText": "19.12.2026, 00:30 (Берлин)",
  "rotationMarket": {
   "prices": {
-   "BTC": 45653.2,
-   "ETH": 1516.76,
-   "SOL": 57.65,
-   "XRP": 0.76969,
-   "DOGE": 0.0477713,
-   "LINK": 7.79347,
-   "AVAX": 6.048
+   "BTC": 45697.2,
+   "ETH": 1516.78,
+   "SOL": 57.77,
+   "XRP": 0.77066,
+   "DOGE": 0.0478256,
+   "LINK": 7.81002,
+   "AVAX": 6.041
   },
-  "updatedAt": "2026-12-18T23:20:00+00:00",
+  "updatedAt": "2026-12-18T23:30:00+00:00",
   "momentum": {
    "XRP": -13.9,
    "DOGE": -16.5,
